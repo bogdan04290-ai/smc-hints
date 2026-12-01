@@ -1,0 +1,35 @@
+{
+  "_comment": "Сторож подтверждений (подсказки в Telegram). Ордеров не ставит. Изменили — перезапустите run_hints.bat. zone_tfs: \"240\"=4H, \"60\"=1H, \"15\"=15м. На истории плюс дал только 4H с местом >= 2R; 1H и 15м были в минусе.",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "BNBUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "AAVEUSDT",
+    "SUIUSDT",
+    "LTCUSDT",
+    "DOTUSDT",
+    "NEARUSDT",
+    "ZECUSDT",
+    "ENAUSDT",
+    "1000PEPEUSDT",
+    "WIFUSDT",
+    "TRXUSDT",
+    "BCHUSDT",
+    "ETCUSDT",
+    "UNIUSDT",
+    "INJUSDT",
+    "ONDOUSDT"
+  ],
+  "zone_tfs": [
+    "240"
+  ],
+  "min_room": 2.0,
+  "source": "bybit",
+  "heartbeat": true
+}
