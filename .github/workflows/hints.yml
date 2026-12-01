@@ -1,0 +1,59 @@
+# SMC MONSTER — подсказки «✅ Подтверждение» из облака GitHub, когда ПК без света.
+# Если ПК на связи (run_hints.bat работает), облако молчит — повторов не будет.
+# Секреты: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (Settings -> Secrets and variables -> Actions).
+# Проверка Bybit для переноса MOMENTUM BOT: Actions -> SMC hints -> Run workflow -> галочка «bybit_check».
+name: SMC hints
+
+on:
+  schedule:
+    # публичный репозиторий: каждые 15 минут (минуты Actions бесплатны без лимита).
+    # приватный: поставьте "*/30 * * * *" — иначе не хватит бесплатных 2000 минут в месяц.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      bybit_check:
+        description: "Проверить, пускает ли Bybit серверы GitHub"
+        type: boolean
+        default: false
+
+concurrency:
+  group: smc-hints
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: ${{ !inputs.bybit_check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore sent list
+        uses: actions/cache/restore@v4
+        with:
+          path: data/confirm_watch_state.json
+          key: hints-state-${{ github.run_id }}
+          restore-keys: hints-state-
+      - name: Scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HINTS_SOURCE: binance
+        run: python3 confirm_watch.py --once --cloud
+      - name: Save sent list
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/confirm_watch_state.json
+          key: hints-state-${{ github.run_id }}
+
+  bybit-check:
+    if: ${{ inputs.bybit_check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 cloud_check.py
