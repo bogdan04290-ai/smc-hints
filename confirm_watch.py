@@ -324,8 +324,13 @@ def format_event(ev, cfg, last_price=None):
     room_txt = "открыто" if ev["room"] >= 99 else f"{ev['room']:.1f}R"
     sym = ev["symbol"]
     lines = [
-        f"💡 ПОДСКАЗКА · ✅ Подтверждение {side}",
-        f"{sym} · зона {TF_NAME[ev['tf']]} ({ev['kind']}) · вход по 15м · {kyiv_time(ev['ts'])} Киев",
+        "━━━━━━━━━━━━━━━━━━",
+        "💡 ПОДСКАЗКА | РУЧНОЙ ВХОД",
+        "TradingView · сделка НЕ открыта",
+        "━━━━━━━━━━━━━━━━━━",
+        "",
+        f"✅ Подтверждение {side} · {sym}",
+        f"Зона {TF_NAME[ev['tf']]} ({ev['kind']}) · вход по 15м · {kyiv_time(ev['ts'])} Киев",
         "",
         f"Вход ~{fmt_px(ev['entry'])}" + (f" (сейчас {fmt_px(last_price)})" if last_price else ""),
         f"Стоп {fmt_px(ev['stop'])} ({stop_pct * 100:.2f}%)",
@@ -336,12 +341,13 @@ def format_event(ev, cfg, last_price=None):
         f"Чек-лист: тренд {TF_NAME[ev['tf']]} {yes(ev['trend'])} · зона ✓ · снятие ликвидности {yes(ev['swept'])}"
         f" · подтверждение ✓ · место ≥{cfg['min_room']:g}R ✓",
         f"Плечо не выше x{max_leverage(stop_pct)} — ликвидация должна быть дальше стопа",
-        f"График: https://www.tradingview.com/chart/?symbol=BYBIT:{sym}.P",
+        f"График {TF_NAME[ev['tf']]}: https://www.tradingview.com/chart/?symbol=BYBIT:{sym}.P&interval={ev['tf']}",
         "",
         "Это подсказка, не сигнал на вход. Проверь график — решение за тобой.",
+        "#подсказка",
     ]
     if cfg.get("source") == "binance":
-        lines.insert(-2, "☁️ Облако (ПК без света): цены Binance спот, на Bybit могут чуть отличаться")
+        lines.insert(-3, "☁️ Облако (ПК без света): цены Binance спот, на Bybit могут чуть отличаться")
     return "\n".join(lines)
 
 
